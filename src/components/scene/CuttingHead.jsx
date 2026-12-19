@@ -48,7 +48,7 @@ function createSawBladeGeometry() {
   return geom;
 }
 
-export function CuttingHead({ simRef, showLabels }) {
+export function CuttingHead({ simRef, labelMode }) {
   const carriageRef = useRef();
   const bladeMeshRef = useRef();
   const pinionRef = useRef();
@@ -223,10 +223,12 @@ export function CuttingHead({ simRef, showLabels }) {
       </instancedMesh>
 
       <SceneLabel
-        position={[0, 4.78, -1.7]}
+        anchor={[0, 4.48, -1.96]}
+        position={[0.85, 4.98, -1.96]}
+        shortTitle="Sierra"
         title="Sierra y Cremallera"
-        badge="Q3 / Q5 / Q6"
-        visible={showLabels}
+        badge="Q3/Q5/Q6"
+        labelMode={labelMode}
       />
     </group>
   );

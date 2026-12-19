@@ -15,7 +15,7 @@ export default function App() {
     setSpeedMode,
   } = usePlcSimulation();
 
-  const [showLabels, setShowLabels] = useState(true);
+  const [labelMode, setLabelMode] = useState('compact');
 
   return (
     <main className="flex h-screen w-screen flex-col overflow-hidden bg-[#090d14] lg:flex-row">
@@ -24,8 +24,8 @@ export default function App() {
         <StationScene
           simRef={simRef}
           uiState={uiState}
-          showLabels={showLabels}
-          onToggleLabels={() => setShowLabels((prev) => !prev)}
+          labelMode={labelMode}
+          onChangeLabelMode={setLabelMode}
         />
       </div>
 

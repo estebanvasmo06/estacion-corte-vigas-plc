@@ -5,47 +5,52 @@ import { SceneLabel } from './SceneLabel';
 const SENSOR_CONFIGS = [
   {
     id: 'I3',
+    shortTitle: 'I3 · Entrada',
     title: 'I3: Sensor Entrada',
     position: [-3.6, 1.25, 0.88],
-    labelOffset: [0, 0.45, 0.12],
+    labelOffset: [0, 0.72, 0.18],
     hasBeam: true,
     mountHeight: 1.25,
   },
   {
     id: 'I4',
+    shortTitle: 'I4 · Corte',
     title: 'I4: Final Carrera Corte',
     position: [0.36, 1.15, 0.84],
-    labelOffset: [0.45, 0.36, 0.15],
+    labelOffset: [0.95, -0.08, 0.32],
     hasBeam: false,
     mountHeight: 1.15,
   },
   {
     id: 'I5',
+    shortTitle: 'I5 · Presostato',
     title: 'I5: Presostato Prensa',
     position: [0.42, 1.62, 1.24],
-    labelOffset: [0.65, 0.34, 0.15],
+    labelOffset: [0.98, 0.42, 0.34],
     hasBeam: false,
     mountHeight: 0,
   },
   {
     id: 'I6',
+    shortTitle: 'I6 · Tope Sup.',
     title: 'I6: Final Carrera Sup.',
     position: [-0.52, 3.62, -1.78],
-    labelOffset: [-0.85, 0.25, 0.1],
+    labelOffset: [-1.15, 0.14, 0.0],
     hasBeam: false,
     mountHeight: 0,
   },
   {
     id: 'I7',
+    shortTitle: 'I7 · Salida',
     title: 'I7: Sensor Salida',
     position: [3.6, 1.25, 0.88],
-    labelOffset: [0, 0.45, 0.12],
+    labelOffset: [0, 0.72, 0.18],
     hasBeam: true,
     mountHeight: 1.25,
   },
 ];
 
-function IndustrialSensor({ config, simRef, active, showLabels }) {
+function IndustrialSensor({ config, simRef, active, labelMode }) {
   const ledMatRef = useRef();
   const beamMatRef = useRef();
 
@@ -107,17 +112,19 @@ function IndustrialSensor({ config, simRef, active, showLabels }) {
       )}
 
       <SceneLabel
+        anchor={[0, 0.12, 0]}
         position={[lx, ly, lz]}
+        shortTitle={config.shortTitle}
         title={config.title}
         badge={active ? '1' : '0'}
         active={active}
-        visible={showLabels}
+        labelMode={labelMode}
       />
     </group>
   );
 }
 
-export function Sensors({ simRef, inputs, showLabels }) {
+export function Sensors({ simRef, inputs, labelMode }) {
   return (
     <group name="Sensors">
       {SENSOR_CONFIGS.map((cfg) => (
@@ -126,7 +133,7 @@ export function Sensors({ simRef, inputs, showLabels }) {
           config={cfg}
           simRef={simRef}
           active={Boolean(inputs?.[cfg.id])}
-          showLabels={showLabels}
+          labelMode={labelMode}
         />
       ))}
     </group>

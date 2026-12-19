@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { SceneLabel } from './SceneLabel';
 
-export function StackLightAndCabinet({ simRef, showLabels }) {
+export function StackLightAndCabinet({ simRef, labelMode }) {
   const redTierRef = useRef();
   const amberTierRef = useRef();
   const greenTierRef = useRef();
@@ -68,9 +68,11 @@ export function StackLightAndCabinet({ simRef, showLabels }) {
         </mesh>
 
         <SceneLabel
-          position={[0, 2.2, 0]}
+          anchor={[0, 1.9, 0]}
+          position={[0, 2.42, 0]}
+          shortTitle="PLC Zelio"
           title="Tablero PLC Zelio Logic"
-          visible={showLabels}
+          labelMode={labelMode}
         />
       </group>
 

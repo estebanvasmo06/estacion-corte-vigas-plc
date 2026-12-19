@@ -6,7 +6,7 @@ import { SceneLabel } from './SceneLabel';
 const JAW_OPEN_Z = 0.62;
 const JAW_CLOSED_Z = 0.315;
 
-export function HydraulicPress({ simRef, showLabels }) {
+export function HydraulicPress({ simRef, labelMode }) {
   const frontJawRef = useRef();
   const rearJawRef = useRef();
   const frontRodRef = useRef();
@@ -138,10 +138,12 @@ export function HydraulicPress({ simRef, showLabels }) {
       </group>
 
       <SceneLabel
-        position={[0, 1.92, 1.25]}
+        anchor={[0, 1.15, 1.38]}
+        position={[-0.25, 0.38, 1.88]}
+        shortTitle="Prensa"
         title="Prensa Hidráulica"
-        badge="Q2 / Q7"
-        visible={showLabels}
+        badge="Q2/Q7"
+        labelMode={labelMode}
       />
     </group>
   );

@@ -10,7 +10,7 @@ const ROLLER_X_POSITIONS = [
 
 const LEG_X_POSITIONS = [-4.6, -1.8, 1.8, 4.6];
 
-export function Conveyor({ simRef, showLabels }) {
+export function Conveyor({ simRef, labelMode }) {
   const rollerRefs = useRef([]);
   const motorLedRef = useRef();
 
@@ -150,10 +150,12 @@ export function Conveyor({ simRef, showLabels }) {
       </group>
 
       <SceneLabel
-        position={[-2.6, 1.55, 1.05]}
+        anchor={[-2.6, 0.72, 1.05]}
+        position={[-2.6, 0.28, 1.68]}
+        shortTitle="Banda"
         title="Banda Transportadora"
         badge="Q1"
-        visible={showLabels}
+        labelMode={labelMode}
       />
     </group>
   );

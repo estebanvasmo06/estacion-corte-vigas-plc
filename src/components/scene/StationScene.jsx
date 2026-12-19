@@ -1,7 +1,7 @@
 import { useCallback, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Environment, Grid, Lightformer, OrbitControls } from '@react-three/drei';
-import { Camera, Eye, EyeOff, RotateCcw } from 'lucide-react';
+import { Camera, RotateCcw, Tag } from 'lucide-react';
 import { Conveyor } from './Conveyor';
 import { SteelBeam } from './SteelBeam';
 import { HydraulicPress } from './HydraulicPress';
@@ -16,6 +16,12 @@ const CAMERA_PRESETS = {
   cut: { label: 'Zona Corte', position: [2.6, 2.7, 3.8], target: [0, 1.45, 0] },
   top: { label: 'Superior', position: [0.01, 9.8, 2.4], target: [0, 1.0, 0] },
 };
+
+const LABEL_MODES = [
+  { key: 'compact', label: 'Compactas' },
+  { key: 'full', label: 'Completas' },
+  { key: 'hidden', label: 'Ocultas' },
+];
 
 function SafetyPerimeter() {
   return (
@@ -42,7 +48,7 @@ function SafetyPerimeter() {
   );
 }
 
-export function StationScene({ simRef, uiState, showLabels, onToggleLabels }) {
+export function StationScene({ simRef, uiState, labelMode, onChangeLabelMode }) {
   const controlsRef = useRef();
   const activeState = PLC_STATES[uiState.step] || PLC_STATES.E0;
 
@@ -117,13 +123,13 @@ export function StationScene({ simRef, uiState, showLabels, onToggleLabels }) {
         <SafetyPerimeter />
 
         {/* Automated Beam Cutting Station Assemblies */}
-        <Conveyor simRef={simRef} showLabels={showLabels} />
+        <Conveyor simRef={simRef} labelMode={labelMode} />
         <SteelBeam simRef={simRef} />
-        <HydraulicPress simRef={simRef} showLabels={showLabels} />
-        <CuttingHead simRef={simRef} showLabels={showLabels} />
-        <CoolantSystem simRef={simRef} showLabels={showLabels} />
-        <Sensors simRef={simRef} inputs={uiState.inputs} showLabels={showLabels} />
-        <StackLightAndCabinet simRef={simRef} showLabels={showLabels} />
+        <HydraulicPress simRef={simRef} labelMode={labelMode} />
+        <CuttingHead simRef={simRef} labelMode={labelMode} />
+        <CoolantSystem simRef={simRef} labelMode={labelMode} />
+        <Sensors simRef={simRef} inputs={uiState.inputs} labelMode={labelMode} />
+        <StackLightAndCabinet simRef={simRef} labelMode={labelMode} />
 
         <OrbitControls
           ref={controlsRef}
@@ -179,18 +185,26 @@ export function StationScene({ simRef, uiState, showLabels, onToggleLabels }) {
           </button>
         </div>
 
-        <button
-          type="button"
-          onClick={onToggleLabels}
-          className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium shadow-xl backdrop-blur-md transition ${
-            showLabels
-              ? 'border-cyan-500/50 bg-cyan-950/70 text-cyan-200 hover:bg-cyan-900/70'
-              : 'border-slate-700/80 bg-slate-950/85 text-slate-400 hover:text-slate-200'
-          }`}
-        >
-          {showLabels ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
-          <span>Etiquetas 3D</span>
-        </button>
+        <div className="flex items-center gap-1 rounded-lg border border-slate-700/80 bg-slate-950/85 p-1 shadow-xl backdrop-blur-md">
+          <Tag className="mx-1.5 h-3.5 w-3.5 text-slate-400" />
+          {LABEL_MODES.map((mode) => {
+            const active = labelMode === mode.key;
+            return (
+              <button
+                key={mode.key}
+                type="button"
+                onClick={() => onChangeLabelMode(mode.key)}
+                className={`rounded px-2 py-1 text-[11px] font-medium transition ${
+                  active
+                    ? 'bg-cyan-600/80 text-white shadow'
+                    : 'text-slate-300 hover:bg-slate-800 hover:text-cyan-300'
+                }`}
+              >
+                {mode.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Bottom-left Orbit Controls Hint */}

@@ -5,7 +5,7 @@ import { SceneLabel } from './SceneLabel';
 
 const DROPLET_COUNT = 110;
 
-export function CoolantSystem({ simRef, showLabels }) {
+export function CoolantSystem({ simRef, labelMode }) {
   const dropletsRef = useRef();
   const nozzleLedRef = useRef();
   const dummy = useMemo(() => new THREE.Object3D(), []);
@@ -124,10 +124,12 @@ export function CoolantSystem({ simRef, showLabels }) {
       </instancedMesh>
 
       <SceneLabel
-        position={[-0.68, 2.48, 0.72]}
+        anchor={[-0.62, 2.08, 0.72]}
+        position={[-1.62, 2.78, 0.82]}
+        shortTitle="Refrigerante"
         title="Lubricación / Refrigerante"
         badge="Q4"
-        visible={showLabels}
+        labelMode={labelMode}
       />
     </group>
   );
